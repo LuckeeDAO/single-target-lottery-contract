@@ -1,0 +1,26 @@
+[package]
+name = "single-target-nft-meta"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "单目标决策NFT合约：存储小规模等权投票元数据，并提供查询接口"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+default = []
+
+[dependencies]
+cosmwasm-std = "1.5"
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.1"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+getrandom = { version = "0.2", features = ["js"] }
+schemars = "0.8"
+thiserror = "1.0"
+cw2 = "1.1"
+cw721 = "0.18"
+cw721-base = { version = "0.18", features = ["library"] }

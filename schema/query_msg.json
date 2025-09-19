@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QueryMsg",
+  "oneOf": [
+    {
+      "description": "获取抽奖会话信息",
+      "type": "object",
+      "required": [
+        "get_lottery_session"
+      ],
+      "properties": {
+        "get_lottery_session": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "获取参与者承诺",
+      "type": "object",
+      "required": [
+        "get_commitment"
+      ],
+      "properties": {
+        "get_commitment": {
+          "type": "object",
+          "required": [
+            "participant",
+            "session_id"
+          ],
+          "properties": {
+            "participant": {
+              "type": "string"
+            },
+            "session_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "获取抽奖结果",
+      "type": "object",
+      "required": [
+        "get_lottery_result"
+      ],
+      "properties": {
+        "get_lottery_result": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "列出所有会话",
+      "type": "object",
+      "required": [
+        "list_sessions"
+      ],
+      "properties": {
+        "list_sessions": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "start_after": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/LotteryStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "获取合约统计",
+      "type": "object",
+      "required": [
+        "get_contract_stats"
+      ],
+      "properties": {
+        "get_contract_stats": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "获取合约配置",
+      "type": "object",
+      "required": [
+        "get_config"
+      ],
+      "properties": {
+        "get_config": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "获取参与者列表",
+      "type": "object",
+      "required": [
+        "get_participants"
+      ],
+      "properties": {
+        "get_participants": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "definitions": {
+    "LotteryStatus": {
+      "type": "string",
+      "enum": [
+        "created",
+        "commitment_phase",
+        "reveal_phase",
+        "completed",
+        "cancelled"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContractStats",
+  "type": "object",
+  "required": [
+    "active_sessions",
+    "cancelled_sessions",
+    "completed_sessions",
+    "total_commitments",
+    "total_participants",
+    "total_sessions"
+  ],
+  "properties": {
+    "active_sessions": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "cancelled_sessions": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "completed_sessions": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "total_commitments": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "total_participants": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    },
+    "total_sessions": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0.0
+    }
+  },
+  "additionalProperties": false
+}

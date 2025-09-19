@@ -1,0 +1,45 @@
+[package]
+name = "small-scale-single-target-contract"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "小规模单目标决策智能合约（等权，<100人）"
+license = "MIT"
+repository = "https://github.com/luckee-dao/single-target-lottery-contract"
+homepage = "https://luckee-dao.com"
+keywords = ["cosmwasm", "lottery", "voting", "dao", "single-target"]
+categories = ["cryptography", "finance"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+default = []
+
+[dependencies]
+cosmwasm-std = "1.5"
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.1"
+cw721-base = "0.16"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+getrandom = { version = "0.2", features = ["js"] }
+schemars = "0.8"
+thiserror = "1.0"
+sha2 = "0.10"
+
+# Git依赖 - 独立仓库版本
+reward-types = { git = "https://github.com/luckee-dao/reward-types.git", branch = "main" }
+reward-nft-contract = { git = "https://github.com/luckee-dao/reward-nft-contract.git", branch = "main" }
+
+# 本地依赖（暂时注释，需要版本兼容性修复）
+# single-target-algorithm = { path = "../luckee-voting-system/algorithms/single-target" }
+# voting-interface = { path = "../luckee-voting-system/interfaces/voting-interface" }
+
+[dev-dependencies]
+
+[[bin]]
+name = "schema"
+path = "schema.rs"
+
+[workspace]
